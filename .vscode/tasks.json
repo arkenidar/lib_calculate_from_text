@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: build calculator (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S",
+                ".",
+                "-B",
+                "build",
+                "-DCMAKE_BUILD_TYPE=Debug"
+            ],
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Configure CMake in Debug mode"
+        },
+        {
+            "label": "CMake: compile calculator (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "build",
+                "--config",
+                "Debug"
+            ],
+            "group": "build",
+            "dependsOn": "CMake: build calculator (Debug)",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build calculator target in Debug mode"
+        }
+    ]
+}
